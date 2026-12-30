@@ -1,0 +1,21 @@
+# Cudze materiały (skrypt) i pliki, które go dosłownie cytują — nie publikujemy
+.materialy-rpis/calculus_*.html
+.materialy-rpis/rv_*.html
+Zeszyt-RPiS.html
+
+# Stary, nieużywany łańcuch budowania powyższego zeszytu
+.materialy-rpis/book*
+.materialy-rpis/build.cjs
+.materialy-rpis/chapter2.cjs
+.materialy-rpis/test-chapter2.cjs
+.materialy-rpis/exam-guide.cjs
+.materialy-rpis/guide-*.json
+.materialy-rpis/opracowania.json
+.materialy-rpis/pilot*
+.materialy-rpis/set2*
+
+# Lokalne
+.claude/
+*.bak
+*.tgz
+node_modules/

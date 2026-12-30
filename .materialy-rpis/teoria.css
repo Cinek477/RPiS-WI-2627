@@ -1,0 +1,309 @@
+/* Notebook: warm signal ink on cool graph paper. */
+:root{color-scheme:light;--ink:oklch(23% .055 253);--muted:oklch(39% .053 251);--page:oklch(98.5% .007 240);--paper:oklch(100% 0 0);--line:oklch(82% .035 245);--blue:oklch(44% .139 250);--pale:oklch(91% .05 244);--orange:oklch(84% .117 65);--warm:oklch(96% .034 73);--night:oklch(26% .069 252);--serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:18px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 var(--sans)}
+h1,h2,h3,h4,p,ol,dl,dd,figure{margin:0}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.skip{position:absolute;top:12px;left:12px;z-index:3;transform:translateY(-180%);padding:8px 14px;background:var(--paper)}
+.skip:focus{transform:translateY(0)}
+.cover{color:white;background:var(--night);border-bottom:5px solid var(--orange)}
+.cover-grid{width:min(1370px,100%);margin:auto;padding:clamp(30px,5vw,75px) clamp(20px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.95fr) minmax(240px,1fr);align-items:end;gap:clamp(20px,5vw,80px)}
+.eyebrow{font-size:.84rem;font-weight:650;letter-spacing:.1em;color:oklch(89% .055 243);margin-bottom:20px}
+h1{font:400 clamp(2.17rem,5.25vw,5.3rem)/.99 var(--serif);letter-spacing:-.043em;overflow-wrap:anywhere}
+.subtitle{margin-top:22px;max-width:49ch;color:oklch(90% .03 244);font-size:clamp(1rem,1.3vw,1.18rem)}
+.cover-map{border-top:1px solid oklch(58% .068 247)}
+.cover-map p{margin:10px 0 13px;color:oklch(86% .052 242);font-size:.84rem}
+.cover-map ol{list-style:none;padding:0}
+.cover-map a{display:grid;grid-template-columns:48px 1fr;align-items:baseline;gap:9px;padding:8px 0;border-top:1px solid oklch(46% .065 246);text-decoration:none;color:white}
+.cover-map a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.cover-map a:focus-visible{outline-color:var(--orange)}
+.cover-map a span{color:var(--orange);font-variant-numeric:tabular-nums}
+.shell{width:min(1370px,100%);margin:auto;display:grid;grid-template-columns:minmax(160px,.23fr) minmax(0,1fr);gap:clamp(20px,4vw,62px);padding:0 clamp(20px,5vw,72px)}
+.contents{padding-top:32px;min-width:0}
+.contents nav{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:2px 6px 6px 4px}
+.contents h2{font-size:.9rem;font-weight:700;margin-bottom:12px}
+.contents ol{list-style:none;padding:0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.contents li a{display:grid;grid-template-columns:1.55rem 1fr;padding:7px 4px;color:var(--ink);border-top:1px solid var(--line);text-decoration:none;font-size:.86rem;line-height:1.35}
+.contents li a span{color:var(--blue);font-weight:700}
+.contents li a:hover{background:var(--pale)}
+.ref-link{font-size:.88rem}
+main{min-width:0}
+.read-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:25px 0 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.84rem}
+button{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:.44rem .7rem;font:600 .85rem var(--sans);cursor:pointer}
+button:hover{background:var(--pale);border-color:var(--blue)}
+.lesson{padding:clamp(28px,4vw,56px) 0;border-bottom:1px solid var(--line)}
+.lesson-label{display:flex;align-items:center;gap:11px;color:var(--blue);font-size:.85rem;font-weight:700}
+.lesson-label span:first-child{background:var(--pale);padding:.16em .5em;border-radius:2px}
+.lesson-label span:last-child{color:var(--muted);font-weight:500}
+.lesson-title{margin:13px 0 23px}
+.lesson-title p{color:var(--muted);font-size:.92rem;margin-bottom:5px}
+.lesson h2,.reference h2{font:400 clamp(1.95rem,3.8vw,3.65rem)/1.07 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+.lesson-grid{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);align-items:start;gap:clamp(15px,3vw,36px)}
+.lead{font-size:1.02rem;line-height:1.57}
+.rule{margin:18px 0 13px;padding:10px 13px 12px;border-left:3px solid var(--blue);background:var(--pale)}
+.rule h3,.compare h3{font-size:.78rem;color:var(--blue);letter-spacing:.045em}
+.rule p{font-size:.96rem;font-weight:650;margin-top:3px;line-height:1.53}
+.why{font-size:.91rem;color:var(--muted)}
+.figure{min-width:0;background-color:var(--paper);border:1px solid var(--line);padding:12px clamp(8px,1.2vw,16px) 13px}
+.figure-head{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:9px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.figure-head span{font-size:.74rem;letter-spacing:.035em;color:var(--blue);font-weight:650}
+.figure-head strong{font:700 1.03rem var(--serif)}
+.figure svg{display:block;width:100%;height:auto;margin:8px 0}
+.figure figcaption{font-size:.83rem;color:var(--muted);line-height:1.45}
+svg text{font:600 19px var(--sans);fill:var(--ink)}
+svg .small,svg .muted{font-size:17px}
+svg .muted{fill:var(--muted)}
+svg .digit{font-size:30px}
+svg .headline{font-weight:750}
+svg .center{text-anchor:middle}
+svg .right{text-anchor:end}
+svg .paper{fill:var(--page);stroke:var(--line)}
+svg .blue{fill:var(--pale);stroke:var(--blue)}
+svg .orange{fill:var(--orange);stroke:oklch(57% .12 63)}
+svg .ghost{fill:var(--page);stroke:var(--line);stroke-dasharray:3 3}
+svg .axis,svg .outline,svg .threshold,svg .blue-line{fill:none;stroke-width:1.5}
+svg .axis,svg .outline{stroke:var(--line)}
+svg .blue-line{stroke:var(--blue)}
+svg .heavy{stroke-width:5}
+svg .threshold{stroke:oklch(54% .13 62);stroke-dasharray:4 4;stroke-width:2}
+svg .dashed{stroke-dasharray:4 4;stroke:var(--blue)}
+.control{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 10px;padding:6px 0 11px;font-size:.85rem}
+.control input{width:100%;accent-color:var(--blue)}
+.control output{grid-column:2;font-variant-numeric:tabular-nums;font-weight:650}
+.compare{margin:21px 0 16px;border-top:1px solid var(--line);padding:9px 0 0;display:grid;grid-template-columns:5.7rem minmax(0,1fr);gap:8px}
+.compare h3{padding-top:.18rem}
+.compare dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,2.4vw,28px)}
+.compare dt{font-weight:700;font-size:.91rem}
+.compare dd{color:var(--muted);font-size:.85rem;line-height:1.5}
+.theory{border:1px solid var(--line);background:var(--paper)}
+.theory summary{padding:11px 15px;cursor:pointer;font-size:.9rem;font-weight:700;color:var(--blue)}
+.theory summary:hover{background:var(--pale)}
+.theory[open] summary{border-bottom:1px solid var(--line)}
+.theory-content{padding:8px clamp(13px,3vw,30px) 20px;overflow-wrap:break-word}
+.theory-content h4{margin:25px 0 8px;font:700 clamp(1.12rem,2vw,1.42rem)/1.25 var(--serif)}
+.theory-content :is(p,ul,ol),.reference p{margin:9px 0;max-width:78ch}
+.theory-content li+li{margin-top:5px}
+.theory-content :is(ul,ol){padding-left:22px}
+.equation,.table-wrap{overflow-x:auto;margin:13px 0}
+.equation{padding:9px 12px;background:var(--page);border-left:2px solid var(--line)}
+.mathml math,math{font-size:1.025em}
+table{width:100%;border-collapse:collapse;font-size:.89rem;line-height:1.5}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead{background:var(--pale)}
+tbody th{font-weight:600;min-width:9ch}
+.source{font-size:.86rem;padding-top:12px;border-top:1px solid var(--line);color:var(--muted)}
+.reference{margin-top:35px;padding:clamp(12px,3vw,30px);background:var(--warm);border-top:3px solid var(--orange)}
+.reference h2{font-size:clamp(1.65rem,3.3vw,2.8rem)}
+.reference table{background:var(--paper)}
+footer{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0 34px;color:var(--muted);font-size:.83rem}
+@media(max-width:1030px){.shell{grid-template-columns:minmax(133px,.23fr) minmax(0,1fr);gap:20px;padding-inline:24px}.lesson-grid{grid-template-columns:minmax(0,1fr)}.figure{max-width:620px}}
+@media(max-width:700px){.cover-grid{grid-template-columns:minmax(0,1fr);gap:25px}.cover-map a{padding:5px 0}.shell{display:block;padding-inline:17px}.contents{padding-top:18px}.contents nav{position:static;max-height:none;overflow:visible}.contents ol{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.read-tools{padding-top:12px}.compare{grid-template-columns:1fr}.lesson-title{margin-bottom:16px}}
+@media(max-width:375px){.compare dl{grid-template-columns:1fr}.contents ol{grid-template-columns:1fr}.cover-grid{padding-inline:16px}}
+@media print{body{font-size:10pt;background:white}.cover{color:black;background:white;border-bottom:1px solid #444}.cover-grid{display:block;padding:0 0 12px}.cover-map,.contents,.read-tools,.skip,footer a{display:none}.eyebrow,.subtitle{color:black}h1{font-size:30pt}.shell{display:block;padding:0}.lesson{padding:15px 0}.lesson h2{font-size:23pt}.lesson-grid{grid-template-columns:1fr 1fr}.figure,.rule,.compare,.equation,tr{break-inside:avoid}.theory{border:0}.theory summary{display:none}.theory-content{padding:0}.reference{margin-top:10px}.table-wrap,.equation{overflow:visible}}
+
+
+.essential{display:grid;grid-template-columns:minmax(0,.63fr) minmax(0,1.37fr);align-items:center;gap:8px 18px;margin-top:18px;padding:8px 13px;background:var(--warm);border-left:3px solid var(--orange)}
+.essential span{font-size:.84rem;font-weight:650}
+.essential-math{overflow-x:auto;padding-block:4px;font-size:1.04rem}
+@media(max-width:480px){.essential{grid-template-columns:1fr}}
+
+@media(max-width:600px){.theory-content :is(p,li)>.katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}}
+
+/* Reading order: situation → reasoning → reusable notation. */
+.cover-grid{padding-block:clamp(28px,4vw,51px)}
+h1{font-size:clamp(2rem,4.55vw,4.55rem)}
+.syntax{border-bottom:1px solid var(--line);padding:12px 0 15px}
+.syntax h2{font-size:.87rem;margin-bottom:8px;color:var(--blue)}
+.syntax dl{display:flex;flex-wrap:wrap;gap:6px 21px}
+.syntax dl>div{display:flex;align-items:baseline;gap:7px}
+.syntax dt{font-weight:650}
+.syntax dd{font-size:.83rem;color:var(--muted)}
+.lesson-title{margin-bottom:14px}
+.lesson-question{font:400 clamp(1.16rem,2vw,1.43rem)/1.4 var(--serif);border-left:3px solid var(--orange);padding:7px 0 7px 12px;margin:0 0 18px;max-width:65ch}
+.lesson-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(15px,3vw,34px)}
+.lesson-visual{min-width:0}
+.walk h3,.calculation h3{font-size:.83rem;font-weight:700;color:var(--blue)}
+.walk ol{counter-reset:work;list-style:none;padding:0;margin:8px 0 0}
+.walk li{counter-increment:work;position:relative;padding:0 0 12px 34px;border-bottom:1px solid var(--line);margin:0 0 10px}
+.walk li:last-child{border-bottom:0;margin-bottom:0}
+.walk li::before{content:counter(work);position:absolute;display:grid;place-items:center;top:2px;left:0;width:24px;height:24px;border:1px solid var(--line);border-radius:50%;font-size:.77rem;font-weight:700;color:var(--blue);background:var(--paper)}
+.walk li>strong{display:block;line-height:1.45}
+.walk p{margin-top:3px;color:var(--muted);font-size:.94rem;line-height:1.55}
+.calculation{margin-top:10px;padding:8px 10px;background:var(--pale);border-left:3px solid var(--blue)}
+.calculation .equation{background:none;border:0;margin:0;padding:3px 1px 5px}
+.take{margin-top:15px;padding:9px 0 11px;border-bottom:1px solid var(--line);font-size:.91rem;max-width:82ch}
+.take strong{color:var(--blue)}
+.formula-section{margin:19px 0 0;border-top:3px solid var(--orange);background:var(--paper)}
+.formula-section>h3{font:700 1.16rem/1.26 var(--serif);margin:12px 14px 3px}
+.formula-item{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:12px 22px;padding:13px 14px;border-bottom:1px solid var(--line);align-items:start}
+.formula-item h4{font-size:.93rem;margin:0 0 3px}
+.formula-item p{font-size:.87rem;line-height:1.5;color:var(--muted)}
+.formula-display{min-width:0;background:var(--warm);padding:8px 10px}
+.formula-scroll{overflow:auto;min-width:0;font-size:1.09rem;padding:4px 0}
+.formula-scroll math{margin-left:0}
+.latex{font-size:.76rem;color:var(--blue);margin-top:4px}
+.latex summary{cursor:pointer;width:max-content;max-width:100%;padding:2px 0;font-weight:650}
+.latex pre{overflow:auto;max-width:100%;margin:4px 0 0;padding:6px;color:var(--ink);background:var(--paper)}
+.figure .interaction{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:6px 0 11px;font-size:.81rem}
+.figure button[aria-pressed=true]{background:var(--pale);border-color:var(--blue);color:var(--blue)}
+.figure .interaction output{width:100%;font-weight:650;color:var(--ink)}
+.figure [data-choice]{transition:opacity 220ms ease}
+.figure .faded{opacity:.32}
+.figure [data-interval]{transition:stroke-width 170ms ease}
+.figure [data-interval].zero{stroke-width:2}
+@media(min-width:701px) and (max-width:1030px){.lesson-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.lesson-grid,.formula-item{grid-template-columns:minmax(0,1fr)}.lesson-visual .figure{margin-top:0}.syntax dl{gap:4px 15px}}
+@media(max-width:600px){.formula-item p>.katex,.walk p>.katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}}
+@media(prefers-reduced-motion:reduce){.figure [data-choice],.figure [data-interval]{transition:none}}
+@media print{.formula-item,.calculation,.walk li{break-inside:avoid}.latex,.interaction,.control{display:none!important}.lesson-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}}
+
+[hidden]{display:none!important}
+@media screen and (max-width:700px){.lesson-visual{display:grid;gap:12px}.calculation{order:-1;margin-top:0}}
+
+/* Diagram steps are user-driven: the active group is highlighted, not animated on scroll. */
+.stage-controls{margin:8px 0 11px;padding-top:8px;border-top:1px solid var(--line);min-width:0}
+.stage-header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;font-size:.78rem;color:var(--blue);font-weight:650}
+.stage-count{font-variant-numeric:tabular-nums;color:var(--muted)}
+.stage-content{margin:5px 0 8px;min-height:110px}
+.stage-panel h3{font-size:.98rem;line-height:1.35;margin-bottom:4px}
+.stage-panel p{font-size:.87rem;line-height:1.45;color:var(--muted)}
+.stage-math{margin-top:5px;padding:4px 6px;background:var(--warm);overflow-x:auto}
+.stage-math math{margin-left:0}
+.stage-buttons{display:flex;gap:7px;justify-content:space-between}
+.stage-buttons button:not([disabled]){min-height:36px}
+.stage-buttons button[disabled]{color:var(--muted);background:var(--page);border-color:var(--line);cursor:default}
+.stage-buttons [data-next]{background:var(--blue);color:white;border-color:var(--blue);font-weight:700}
+.stage-buttons [data-next]:hover{background:var(--night);border-color:var(--night)}
+.figure [data-stage-group]{transition:opacity 240ms ease}
+.figure .is-dim{opacity:.34}
+.figure .is-unrevealed{opacity:0}
+.figure .trace{fill:none;stroke:var(--blue);stroke-width:2.2}
+.figure .is-active .trace{stroke-dasharray:1;stroke-dashoffset:0;animation:draw-path 480ms ease-out both}
+@keyframes draw-path{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.bayes-simulator{margin-bottom:20px;border-top:3px solid var(--blue);background:var(--paper)}
+.bayes-simulator .figure-body{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(12px,2.4vw,25px);align-items:center}
+.bayes-simulator .stage-controls{border-top:0;border-left:1px solid var(--line);padding-left:clamp(9px,1.5vw,17px)}
+.bayes-simulator .stage-content{min-height:174px}
+@media(max-width:850px){.bayes-simulator .figure-body{grid-template-columns:minmax(0,1fr);gap:0}.bayes-simulator .stage-controls{border-top:1px solid var(--line);border-left:0;padding-left:0}.bayes-simulator .figure-body>svg{max-width:510px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.figure [data-stage-group]{transition:none}.figure .is-active .trace{animation:none}}
+@media print{.stage-buttons{display:none!important}.figure .is-dim{opacity:.75}.bayes-simulator .stage-content,.stage-content{min-height:0}}
+
+@media screen and (max-width:700px){.lesson-visual{grid-template-columns:minmax(0,1fr)}.calculation{min-width:0}}
+.equation,.formula-scroll,.stage-math{overflow-y:hidden}
+
+/* Bayes lab: input assumptions on the left, live conditional result on the right. */
+.bayes-lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(10px,2vw,20px);padding:11px 0 12px;border-bottom:1px solid var(--line);align-items:start}
+.bayes-fields{min-width:0;margin:0;padding:0;border:0}
+.bayes-fields legend,.bayes-live h3{margin:0 0 2px;padding:0;font:700 1.03rem/1.3 var(--serif)}
+.bayes-hint{font-size:.77rem;line-height:1.42;color:var(--muted)}
+.bayes-sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin:9px 0 8px}
+.bayes-slider{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 7px;background:var(--page);border:1px solid var(--line);padding:5px 8px;font-size:.81rem}
+.bayes-slider label{font-weight:650;line-height:1.35}
+.bayes-slider output{color:var(--blue);font-weight:750;font-variant-numeric:tabular-nums}
+.bayes-slider input{display:block;grid-column:1/-1;width:100%;margin:0;min-height:24px;accent-color:var(--blue)}
+.bayes-reset{font-size:.76rem}
+.bayes-live{background:var(--warm);border-left:3px solid var(--orange);padding:9px 10px 8px;min-width:0}
+.bayes-live dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;margin:6px 0;font-size:.82rem;line-height:1.42}
+.bayes-live dt{font-weight:650;color:var(--muted)}
+.bayes-live dd strong{font-variant-numeric:tabular-nums}
+.bayes-live-result{grid-column:1/-1;border-top:1px solid var(--line);margin-top:3px;padding-top:5px}
+.bayes-live-result dd strong{font:700 1.28rem/1.2 var(--serif);color:var(--blue)}
+.bayes-step-equations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.bayes-zero:not([hidden]){margin-top:6px;padding:5px 8px;border-left:2px solid var(--orange);background:var(--warm)}
+.bayes-baseline{margin:18px 0 12px;color:var(--muted);font-size:.83rem;border-top:1px solid var(--line);padding-top:7px}
+.bayes-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:700px){.bayes-lab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:365px){.bayes-slider{padding-inline:6px;font-size:.76rem;gap:0 5px}}
+@media print{.bayes-fields{display:none}.bayes-lab{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Distribution explorer. Scale markings remain readable on narrow screens. */
+.binom-lab{margin:0 0 22px;padding:12px clamp(10px,2vw,20px);background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--blue)}
+.binom-head{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.binom-head h3{margin:0 0 4px;font:700 clamp(1.13rem,2.1vw,1.56rem)/1.2 var(--serif)}
+.binom-head p{font-size:.87rem;line-height:1.5;color:var(--muted);max-width:79ch}
+.binom-layout{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:clamp(12px,2.8vw,31px);align-items:start}
+.binom-settings{min-width:0;margin:0;padding:0;border:0}
+.binom-settings legend{padding:0;margin-bottom:6px;color:var(--blue);font-size:.83rem;font-weight:700}
+.binom-setting{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 8px;background:var(--page);border:1px solid var(--line);padding:6px 9px;margin-bottom:6px;min-width:0}
+.binom-setting label{font-size:.83rem;font-weight:650;line-height:1.35}
+.binom-setting output{font-size:.83rem;font-variant-numeric:tabular-nums;font-weight:750;color:var(--blue)}
+.binom-setting input{display:block;grid-column:1/-1;width:100%;margin:0;min-height:22px;accent-color:var(--blue)}
+.binom-select-k{border-left:3px solid var(--orange)}
+.binom-fixed-label{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:.81rem;font-weight:650;line-height:1.4}
+.binom-fixed-label input{margin:0;accent-color:var(--blue)}
+.binom-note{font-size:.76rem;line-height:1.42;color:var(--muted);margin:4px 0 0}
+.binom-plot{min-width:0}
+.binom-plot svg{width:100%;height:230px;display:block;cursor:crosshair}
+svg .binom-axis{stroke:var(--muted);stroke-width:1}
+svg .binom-grid{stroke:var(--line);stroke-width:.7;stroke-dasharray:3 3}
+svg .binom-bar{fill:var(--blue)}
+svg .binom-selected{fill:var(--orange);stroke:var(--ink);stroke-width:1}
+svg .binom-zero{stroke:var(--ink);stroke-width:3}
+svg .binom-tick{fill:var(--muted);font:500 11px var(--sans)}
+svg .binom-axis-caption{fill:var(--ink);font:600 12px var(--sans)}
+.binom-results{margin-top:11px;padding:8px 11px;background:var(--warm);border-left:3px solid var(--orange);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:10px 16px}
+.binom-result-label{display:block;font-size:.81rem;color:var(--muted);line-height:1.4}
+.binom-results strong{font:700 1.28rem/1.2 var(--serif);font-variant-numeric:tabular-nums;color:var(--blue)}
+@media(max-width:700px){.binom-layout{grid-template-columns:minmax(0,1fr)}.binom-plot svg{height:205px}}
+@media print{.binom-settings,.binom-plot .binom-note{display:none}.binom-layout{grid-template-columns:1fr}}
+
+
+/* Cumulative mode keeps the bars, then overlays their running sum. */
+.binom-mode{border:0;margin:11px 0 4px;padding:0;min-width:0}
+.binom-mode legend{font-size:.81rem;margin-bottom:4px}
+.binom-mode label{display:flex;align-items:center;gap:6px;min-height:31px;padding:3px 6px;font-size:.81rem;cursor:pointer}
+.binom-mode label:has(input:checked){background:var(--pale);font-weight:650}
+.binom-mode input{margin:0;accent-color:var(--blue)}
+.binom-mode .katex{margin-left:4px}
+.binom-legend{display:flex;flex-wrap:wrap;gap:4px 13px;padding:0;margin:7px 0 0;list-style:none;font-size:.76rem;color:var(--muted)}
+.binom-legend li{display:flex;align-items:center;gap:5px}
+.binom-legend i{display:inline-block;width:14px}
+.binom-legend .sum-key{height:9px;background:var(--orange);border:1px solid oklch(55% .13 63)}
+.binom-legend .cdf-key{height:0;border-top:2px solid var(--ink)}
+svg .binom-in-sum{fill:var(--orange);stroke:oklch(55% .13 63);stroke-width:.7}
+svg .binom-not-in-sum{fill:var(--line)}
+svg .binom-in-sum.binom-selected{stroke:var(--ink);stroke-width:1.5}
+svg .binom-cdf-line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;pointer-events:none}
+svg .binom-cdf-guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
+svg .binom-cdf-point{stroke:var(--ink);stroke-width:2;fill:var(--paper)}
+.binom-addition{padding:10px 0 0;font-size:.86rem}
+.binom-addition p{margin:3px 0;overflow-wrap:anywhere}
+.binom-addition p+p,.binom-solution p{color:var(--muted)}
+.binom-addition details{margin-top:5px}
+.binom-addition summary,.binom-solution summary{font-weight:650;color:var(--blue);cursor:pointer}
+#binom-sum-list{display:flex;gap:4px 8px;flex-wrap:wrap;padding:6px 0;list-style:none}
+#binom-sum-list li{font-size:.78rem;border:1px solid var(--line);padding:2px 6px;background:var(--page)}
+.binom-task-link{padding-top:8px;font-size:.83rem}
+.binom-tasks{margin-top:26px;padding:13px clamp(10px,2vw,20px);background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--orange)}
+.binom-tasks h3{font:700 clamp(1.13rem,2.1vw,1.56rem)/1.2 var(--serif)}
+.binom-tasks h3+p{margin:5px 0 12px;color:var(--muted);font-size:.87rem}
+.binom-tasks>ol{padding-left:23px}
+.binom-task{padding:11px 0;border-top:1px solid var(--line)}
+.binom-task::marker{font-weight:700;color:var(--blue)}
+.binom-task h4{font-size:1rem}
+.binom-task p,.binom-task li{font-size:.9rem;line-height:1.5}
+.binom-solution{margin:6px 0 0}
+.binom-solution summary{font-size:.85rem}
+.binom-solution ol{margin:7px 0 0;padding-left:22px}
+.binom-solution li+li{margin-top:5px}
+.binom-solution button{margin-top:7px}
+@media print{.binom-task-link,.binom-preset{display:none!important}.binom-task{break-inside:avoid}}
+
+.binom-stack-tools{margin-top:10px;padding:10px 12px;background:var(--warm);border-left:3px solid var(--orange)}
+.binom-stack-hint{font-size:.85rem;line-height:1.45;color:var(--ink)}
+.binom-stack-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.binom-stack-buttons #binom-stack-play{background:var(--blue);color:white;border-color:var(--blue)}
+.binom-stack-buttons #binom-stack-play:hover{background:var(--night)}
+.binom-stack-live{margin-top:8px;min-height:2.6em;font-size:.86rem;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)}
+#binom-chart.is-stacking .binom-cdf-line,#binom-chart.is-stacking .binom-cdf-guide,#binom-chart.is-stacking>g:first-of-type .binom-cdf-point{opacity:0}
+#binom-chart.is-stacking .binom-in-sum{opacity:.28}
+.binom-ghost{fill:var(--orange);stroke:oklch(45% .12 60);stroke-width:1}
+.binom-ghost.odd{fill:oklch(76% .13 55)}
+.binom-stack-trail{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.binom-stack-label{font:600 10px var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+@media (prefers-reduced-motion: reduce){.binom-stack *{transition:none!important}}
+@media print{.binom-stack-tools{display:none!important}}
