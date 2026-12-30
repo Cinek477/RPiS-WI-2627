@@ -4,6 +4,8 @@ Kurs do pierwszego kolokwium z rachunku prawdopodobieństwa i statystyki. Obejmu
 
 ## Jak zacząć
 
+[Otwórz kurs online](https://cinek477.github.io/RPiS-WI-2627/) lub skorzystaj z wersji offline:
+
 Pobierz [kurs HTML](Kurs-Przyspieszony-RPiS-2-9.html) i otwórz go w przeglądarce. Kurs działa offline. Aby korzystać też z [kolokwiów](Probne-Kolosy-RPiS-2-9.html), trzymaj oba pliki HTML w jednym folderze. Możesz też wybrać **Code → Download ZIP** i rozpakować archiwum.
 
 W kursie są plan nauki, rozpoznawanie typów zadań, teoria z dowodami, wykresy rozkładów, fiszki i test. Wszystkie 23 zadania z rozdziału 2 wraz z symulacjami są wbudowane w kurs. Postępy i lista powtórek zapisują się lokalnie w przeglądarce.
