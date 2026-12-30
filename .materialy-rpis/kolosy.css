@@ -83,3 +83,5 @@ body.recall .solution .step h4{font-size:.8rem;margin:0 0 2px}
 body.recall .solution .step p{font-size:.82rem;margin:0 0 2px;line-height:1.35}
 body.recall .solution .step .eq{padding:2px 6px!important;margin:2px 0 0!important}
 body.recall .solution .answer{margin-top:6px}
+
+.network{max-width:480px;margin:12px auto 0}.network svg{width:100%;height:auto;display:block}.network svg text{font-size:16px}

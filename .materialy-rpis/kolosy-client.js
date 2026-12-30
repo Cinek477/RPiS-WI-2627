@@ -6,9 +6,10 @@ const grade=p=>p>=.9?'5,0':p>=.8?'4,5':p>=.7?'4,0':p>=.6?'3,5':p>=.5?'3,0':'2,0'
 const exams=[...document.querySelectorAll('.exam')];
 
 /* zakładki */
-const show=i=>{exams.forEach((e,j)=>e.hidden=j!==i);document.querySelectorAll('.exam-tabs button').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.tab===i)));store.set('kol-tab',i);};
+const show=i=>{exams.forEach((e,j)=>e.hidden=j!==i);document.querySelectorAll('.exam-tabs button').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.tab===i)));store.set('kol-tab-v2',exams[i].id);};
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();show(+b.dataset.tab);exams[+b.dataset.tab].scrollIntoView({block:'start'});}));
-const h=/#kolos-(\d)/.exec(location.hash);show(h?+h[1]-1:store.get('kol-tab',0));
+const saved=store.get('kol-tab-v2','kolos-'+(store.get('kol-tab',0)+1));
+const tab=exams.findIndex(e=>e.id===(location.hash.slice(1)||saved));show(tab<0?0:tab);
 
 /* kroki */
 document.querySelectorAll('.etask').forEach(task=>{
@@ -19,16 +20,16 @@ document.querySelectorAll('.etask').forEach(task=>{
 });
 
 exams.forEach((ex,ei)=>{
-  const key='kol-'+ei,state=store.get(key,{g:{},end:null,start:null});
+  const key=ex.id==='kolos-2026-c'?'kol-2026-c':'kol-'+(Number(ex.id.slice(6))-1),state=store.get(key,{g:{},end:null,start:null});
   const clock=ex.querySelector('.t-clock'),bar=ex.querySelector('.t-bar i'),start=ex.querySelector('.t-start'),end=ex.querySelector('.t-end'),res=ex.querySelector('.exam-result');
   const total=+ex.dataset.total,tasks=[...ex.querySelectorAll('.etask')];const LIM=90*60*1000;let timer=0;
   const save=()=>store.set(key,state);
-  const reveal=(t,force)=>{t.querySelector('.solution').hidden=false;t.querySelector('.reveal').hidden=true;};
+  const reveal=(t,force)=>{if(!force&&!t.querySelector('.answer').hidden)t.querySelector('[data-next]').click();t.querySelector('.solution').hidden=false;t.querySelector('.reveal').hidden=true;};
   const tick=()=>{const left=Math.max(0,LIM-(Date.now()-state.start));const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
     clock.value=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');bar.style.width=(100*(1-left/LIM))+'%';ex.classList.toggle('t-warn',left<10*60000);
     if(left===0){finish();clock.value='KONIEC';}};
   const running=()=>state.start&&!state.end;
-  const finish=()=>{if(!state.end){state.end=Date.now();save();}clearInterval(timer);start.disabled=false;start.textContent='↺ Napisz od nowa';clock.value='KONIEC';tasks.forEach(t=>reveal(t));ex.classList.add('finished');score();};
+  const finish=()=>{if(!state.end){state.end=Date.now();save();}clearInterval(timer);start.disabled=false;start.textContent='↺ Napisz od nowa';clock.value='KONIEC';tasks.forEach(t=>reveal(t,true));ex.classList.add('finished');score();};
   start.addEventListener('click',()=>{if(state.start&&!state.end){return;}state.start=Date.now();state.end=null;state.g={};save();tasks.forEach(t=>{t.querySelector('.solution').hidden=true;t.querySelector('.reveal').hidden=false;t.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed','false'));});ex.classList.remove('finished');start.textContent='⏱ Trwa…';start.disabled=true;timer=setInterval(tick,500);tick();score();});
   end.addEventListener('click',()=>{if(running()&&!confirm('Zakończyć kolos i odkryć wszystkie rozwiązania?'))return;finish();});
   tasks.forEach((t,ti)=>{
@@ -48,7 +49,7 @@ exams.forEach((ex,ei)=>{
 (()=>{const tabs=document.querySelector('.exam-tabs');if(!tabs)return;const b=document.createElement('button');b.type='button';b.className='recall-btn';
  let on=false;try{on=localStorage.getItem('kol-recall')==='1';}catch(e){}
  const set=v=>{on=v;document.body.classList.toggle('recall',on);b.textContent=on?'✕ Zamknij przypomnienie':'📖 Pokaż wszystkie rozwiązania';b.setAttribute('aria-pressed',String(on));
-  document.querySelectorAll('.etask').forEach(t=>{const s=t.querySelector('.solution'),r=t.querySelector('.reveal');if(!s)return;if(on){s.hidden=false;if(r)r.hidden=true;}});
+  document.querySelectorAll('.etask').forEach(t=>{const s=t.querySelector('.solution'),r=t.querySelector('.reveal');if(!s)return;if(on){s.hidden=false;t.querySelector('[data-all]').click();if(r)r.hidden=true;}});
   try{localStorage.setItem('kol-recall',on?'1':'0');}catch(e){}};
  b.addEventListener('click',()=>{if(!on){set(true);return;}set(false);document.querySelectorAll('.etask').forEach(t=>{const ex=t.closest('.exam');if(ex&&ex.classList.contains('finished'))return;const s=t.querySelector('.solution'),r=t.querySelector('.reveal');if(s)s.hidden=true;if(r)r.hidden=false;});});
  tabs.prepend(b);set(on);})();

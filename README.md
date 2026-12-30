@@ -1,35 +1,23 @@
-# RPiS AGH 2026 — nauka do kolokwium 1
+# RPiS AGH 2026 — kurs przyspieszony
 
-Interaktywne materiały po polsku do kolokwium 1 z rachunku prawdopodobieństwa i statystyki (AGH, rozdziały 2–8; rozdział 9 jest oznaczony jako poza zakresem w 2026). Strony działają offline, wystarczy przeglądarka.
+Kurs do pierwszego kolokwium z rachunku prawdopodobieństwa i statystyki. Obejmuje rozdziały 2–8, a rozdział 9 jest oznaczony jako poza zakresem kolokwium w 2026 r.
 
 ## Jak zacząć
 
-**Code → Download ZIP**, rozpakuj i otwórz plik `.html` w przeglądarce. Trzymaj pliki w jednym folderze, bo linkują do siebie.
+Pobierz [kurs HTML](Kurs-Przyspieszony-RPiS-2-9.html) i otwórz go w przeglądarce. Kurs działa offline. Aby korzystać też z [kolokwiów](Probne-Kolosy-RPiS-2-9.html), trzymaj oba pliki HTML w jednym folderze. Możesz też wybrać **Code → Download ZIP** i rozpakować archiwum.
 
-| Plik | Co jest w środku |
-|---|---|
-| `Kurs-Przyspieszony-RPiS-2-9.html` | główny kurs: plan, rozkłady z wykresami i fiszkami, funkcje tworzące momenty, słowniczek, teoria z dowodami, zadania krok po kroku |
-| `Probne-Kolosy-RPiS-2-9.html` | kolokwia z lat 2024–2026 (treści sparafrazowane), 20 zadań treningowych, 5 próbnych kolokwiów, timer i samoocena |
-| `Zadania-RPiS-Rozdzial-2.html` | 23 zadania z rozdziału 2 z animacjami i symulacjami |
-| `Zeszyt-RPiS-Teoria.html` | zeszyt z teorią |
-| `Zeszyt-RPiS-Publiczny.html` | rozwiązania zadań ze skryptu i arkuszy; polecenia czytasz u źródła, przez link przy każdym zadaniu |
-| `RPiS-Teoria-02-09.md` | teoria w Markdownie |
+W kursie są plan nauki, rozpoznawanie typów zadań, teoria z dowodami, wykresy rozkładów, fiszki i test. Wszystkie 23 zadania z rozdziału 2 wraz z symulacjami są wbudowane w kurs. Postępy i lista powtórek zapisują się lokalnie w przeglądarce.
 
-Postęp zapisuje się tylko lokalnie, w `localStorage` przeglądarki.
+W zakładce z kolokwiami są m.in. zestawy A, B i C z 2026 r., zadania treningowe oraz pięć próbnych arkuszy. Zestaw C opracowano na podstawie zdjęcia arkusza. Każde zadanie ma rozwiązanie krok po kroku.
 
 ## Budowanie ze źródeł
 
-Potrzebny jest Node.js, bez `npm install`. Źródła są w `.materialy-rpis/`:
+W katalogu repozytorium uruchom polecenie (wymaga Node.js, bez instalowania pakietów):
 
-```
-cd .materialy-rpis
-node build-kurs.cjs
-node build-kolosy.cjs
-node build-zadania-2.cjs
-node build-teoria.cjs
-```
+    node .materialy-rpis/build-kurs.cjs
+    node .materialy-rpis/build-kolosy.cjs
 
-Podgląd lokalny: `node serve.cjs`, potem http://127.0.0.1:5177.
+Podgląd lokalny: uruchom `node .materialy-rpis/serve.cjs` i otwórz http://127.0.0.1:5177.
 
 ## Źródła
 

@@ -58,24 +58,3 @@ function task(t){
 
 const groupsHtml=()=>groups.map(([L,name,desc,ids])=>'<section class="group" id="grupa-'+L+'"><header class="group-head"><span>'+L+'</span><div><h2>'+esc(name)+'</h2><p>'+esc(desc)+'</p></div></header>'+ids.map(id=>task(byId[id])).join('')+'</section>').join('');
 module.exports={groupsHtml};
-if(require.main!==module)return;
-const css=fs.readFileSync(path.join(__dirname,'teoria.css'),'utf8')+fs.readFileSync(path.join(__dirname,'zadania-2.css'),'utf8');
-const client=fs.readFileSync(path.join(__dirname,'zadania-2-client.js'),'utf8')+fs.readFileSync(path.join(__dirname,'collapse.js'),'utf8')+fs.readFileSync(path.join(__dirname,'refs.js'),'utf8');
-const toc=groups.map(([L,name,,ids])=>'<li><a href="#grupa-'+L+'"><span>'+L+'</span>'+esc(name)+'</a><div class="toc-ids">'+ids.map(id=>'<a href="#z'+id.replace('.','-')+'">'+id+'</a>').join('')+'</div></li>').join('');
-const cheat=[
- ['Klasyczne','P(A)=\\dfrac{\\#A}{\\#\\Omega}','wszystkie wyniki równie prawdopodobne (kostka, karty, losowanie z urny)'],
- ['Geometryczne','P(A)=\\dfrac{|A|}{|\\Omega|}','losowy punkt odcinka / figury; |·| = długość, pole, objętość'],
- ['Dopełnienie','P(A)=1-P(A\')','„co najmniej jeden”, „nie wszystkie”'],
- ['Suma','P(A\\cup B)=P(A)+P(B)-P(A\\cap B)','„A lub B” — nie licz części wspólnej dwa razy'],
- ['Niezależne','P(A\\cap B)=P(A)\\,P(B)','osobne rzuty, osobne autobusy, osobne sety']
-];
-const html='<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RPiS — zadania z rozdziału 2, krok po kroku</title><style>'+css+'</style></head><body id="gora" class="zadania-page">'+
-'<header class="cover"><div class="cover-grid"><div><p class="eyebrow">RPiS / rozdział 2 / zadania</p><h1>23 zadania<br>krok po kroku</h1><p class="subtitle">Każde zadanie: pomysł w jednym zdaniu, rysunek odsłaniany razem z krokami, symulacja, która „rzuca kośćmi” za ciebie, i pułapka, na której ludzie tracą punkty.</p></div>'+
-'<div class="cover-map"><p>Jak z tego korzystać</p><ol class="howto"><li><span>1</span><strong>Przeczytaj treść i wpisz swój strzał</strong></li><li><span>2</span><strong>Klikaj „Następny krok” — rysunek dorysowuje się sam</strong></li><li><span>3</span><strong>Odpal symulację i zobacz, że wynik się zgadza</strong></li></ol></div></div></header>'+
-'<div class="shell"><aside class="contents"><nav aria-label="Spis zadań"><h2>Typy zadań</h2><ol>'+toc+'</ol><a class="ref-link" href="Zeszyt-RPiS-Teoria.html#lekcja-2">← Teoria: lekcja 2</a><br><a class="ref-link" href="Kurs-Przyspieszony-RPiS-2-9.html">Kurs przyspieszony 2–9 →</a><div class="progress-box"><p>Twój postęp</p><div class="progress"><i></i></div><p class="progress-text">0 / 23 rozwiązanych</p></div></nav></aside><main id="tresc">'+
-'<section class="cheat"><h2>Ściąga na start: 5 wzorów, które rozwiązują cały rozdział</h2><div class="cheat-grid">'+cheat.map(([n,t,w])=>'<div class="cheat-card"><h3>'+n+'</h3><div class="eq">'+math(t,true)+'</div><p>'+esc(w)+'</p></div>').join('')+'</div>'+
-'<p class="cheat-note">Zasada ze skryptu: jeśli zadanie nie mówi inaczej, prawdopodobieństwo jest <strong>równo rozłożone</strong> — klasyczne (liczysz) albo geometryczne (mierzysz).</p></section>'+
-groups.map(([L,name,desc,ids])=>'<section class="group" id="grupa-'+L+'"><header class="group-head"><span>'+L+'</span><div><h2>'+esc(name)+'</h2><p>'+esc(desc)+'</p></div></header>'+ids.map(id=>task(byId[id])).join('')+'</section>').join('')+
-'<footer><p>Zadania sparafrazowane ze skryptu RPiS AGH (rozdz. 2), wyniki zgodne z odpowiedziami w rozdz. 26. <a href="https://home.agh.edu.pl/~smolka/rpis-skrypt/calculus/probability.html">Źródło</a>.</p><a href="#gora">Wróć na górę</a></footer></main></div><script>'+client+'</script></body></html>';
-fs.writeFileSync(path.join(root,'Zadania-RPiS-Rozdzial-2.html'),html);
-console.log('OK',html.length);

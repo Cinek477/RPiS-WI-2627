@@ -32,5 +32,6 @@ const groups=[
 const extra=[
  ['#teoria','must','Teoria z dowodami: tw. o prawdopodobieństwie całkowitym, własności miary, Var = EX² − (EX)², Var(aX+b) — zad. 2 na kolosie (20 pkt), punkty za darmo.'],
  ['Probne-Kolosy-RPiS-2-9.html#kolos-1','must','Prawdziwy kolos 2026 A — na czas, 90 min.'],
- ['Probne-Kolosy-RPiS-2-9.html#kolos-2','must','Prawdziwy kolos 2026 B — na czas, 90 min.']];
+ ['Probne-Kolosy-RPiS-2-9.html#kolos-2','must','Prawdziwy kolos 2026 B — na czas, 90 min.'],
+ ['Probne-Kolosy-RPiS-2-9.html#kolos-2026-c','must','Kolos 2026 C — router, dystrybuanta, czas pracy i Poisson.']];
 module.exports={groups,extra};
